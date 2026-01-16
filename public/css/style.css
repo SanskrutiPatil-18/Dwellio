@@ -1,0 +1,233 @@
+body {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h1 {
+  margin-top: 1rem;
+}
+
+.container {
+  flex: 1; /* So that the footer sticks to the botton */
+}
+
+/*Navbar*/
+.navbar {
+  height: 5rem;
+  background-color: #ffffff;
+}
+
+.nav-link {
+  color: #222222 !important;
+}
+
+.nav-link:hover {
+  transform: translateY(-2px);
+}
+
+.fa-compass {
+  color: #fe424d;
+  font-size: 2rem;
+}
+
+/*Footer*/
+.f-info-links a {
+  text-decoration: none;
+  color: #222222;
+}
+
+.f-info-links a:hover {
+  text-decoration: underline;
+}
+
+.f-info-socials a {
+  color: inherit; /* use original icon color */
+  margin-right: 1rem;
+  font-size: 1.5rem;
+}
+
+.f-info-socials a:hover {
+  background-color: #ffffff;
+  opacity: 0.7; /* simple hover effect */
+}
+
+.f-info {
+  text-align: center;
+  height: 8rem;
+  background-color: #ebebeb;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
+/* Cards - Listings */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+.listing-card {
+  width: 100%; /* grid controls width */
+  border: none !important;
+  margin-bottom: 2rem;
+}
+
+.card-img-top {
+  border-radius: 1rem;
+  width: 100% !important;
+  object-fit: cover;
+  height: 15rem;
+}
+
+.card-body {
+  padding: 0 !important;
+}
+
+.card-text {
+  font-weight: 400 !important;
+}
+
+.listing-link {
+  text-decoration: none;
+}
+
+/* Card Effect */
+.card-img-overlay {
+  text-align: right;
+  /* opacity: 0; */
+}
+
+.card-img-overlay:hover {
+  opacity: 0.2;
+  background-color: #ffffff;
+}
+
+/*New Page - Create Form*/
+.form-container {
+  display: grid;
+  place-items: center; /* centers form horizontally & vertically */
+  padding: 2rem;
+}
+
+.form-container form {
+  width: 100%;
+  max-width: 40rem; /* controls the form width */
+  /* background: #ffffff; */
+  padding: 2rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 10px #0000001a;
+}
+
+/* .price-input {
+  position: relative;
+}
+
+.price-input input {
+  padding-left: 2rem; space for ₹ symbol
+}
+
+.price-input::before {
+  content: "₹";
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #555;
+  font-size: 1rem;
+} */
+
+/* Show Page */
+.show-container {
+  display: block;
+  padding: 1rem 0; /* space from edges */
+}
+
+.listing-details {
+  max-width: 40rem; /* controls total width */
+  margin-left: 1rem;
+}
+
+.listing-details img {
+  width: 100%;
+  max-height: 22rem;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.listing-details .card-text {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 1.2rem;
+}
+
+.show-buttons {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.show-buttons button,
+.show-buttons a {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  border-radius: 0.4rem;
+}
+
+/*Custom Buttons*/
+.btn-color {
+  background-color: #fe424d !important;
+  border: none;
+}
+
+/*Review cards*/
+.review-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr));
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+.review-card {
+  background-color: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.125);
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* .review-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+} */
+
+.review-card-body {
+  padding: 1rem;
+}
+
+.review-card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: rgb(17, 17, 17);
+}
+
+.review-card-text {
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+  line-height: 1.4;
+}
+
+.sub-ratings {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.4rem 1rem;
+  font-size: 0.85rem;
+  color: #555;
+  margin-top: 0.5rem;
+}

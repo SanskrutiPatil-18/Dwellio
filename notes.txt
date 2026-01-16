@@ -1,0 +1,47 @@
+Add listings - Submitting the form    POST    /listings
+Delete listings                       Delete  /listings/:id
+
+Add reviews - Submitting the form     POST    /listings/:id/reviews/
+Delete Reviews                        Delete  /listings/:id/reviews/:reviewId
+
+User signup:
+Signup form                             GET     /signup
+Add registered user to db               POST    /signup 
+
+User login:
+Login form                             GET     /login
+Authenticate user                      POST    /login 
+
+Logout                                  GET     /logout
+
+
+
+
+
+
+# For custom Bootstrap form validation messages, you’ll need to add the novalidate boolean attribute to your <form>. This disables the browser default feedback tooltips, but still provides access to the form validation APIs in JavaScript.
+
+# Validations:
+1. Client side - via form
+2. Server side - i. Create a Joi schema
+                ii. Create a Joi Schema validation function
+                iii. Pass validation function as Middleware to app.post
+
+
+# Error Handling  
+wrapAsync (or similar manual wrappers like asyncHandler) is not required in the newest versions of Express (specifically Express 5+). Express 5 has native support for async/await route handlers and automatically forwards rejected promises/errors to the error-handling middleware. 
+With Express 5, the framework automatically handles rejected promises from async route handlers and middleware, calling next(err) for you under the hood. That means you can write routes like this without wrappers.
+
+# Golden rule (memorize this)
+Backend (middleware, routes): Use req.user
+Frontend (EJS): Use res.locals.currUser → currUser
+
+# Starability.css - Accessible rating with animations on top
+
+# Images <i class="fa fa-uploadRoute
+ → Multer (req.file)
+ → Joi (req.body)
+ → Controller
+      ↳ “Is image required?”
+      ↳ “Should old image be replaced?”
+      ↳ “What if user didn’t upload?”
