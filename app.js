@@ -33,7 +33,7 @@ app.use(methodOverride("_method"));
 
 //Mongoose Setup
 const mongoose = require("mongoose");
-const user = require("./models/user.js");
+
 main()
   .then(() => {
     console.log("Successful Connection");
@@ -41,7 +41,7 @@ main()
   .catch((err) => console.log(err));
 
 async function main() {
-  let res = await mongoose.connect(dbUrl);
+  await mongoose.connect(dbUrl);
 }
 
 const store = new MongoStore({
@@ -86,6 +86,7 @@ app.use((req, res, next) => {
   res.locals.success = req.flash("success");
   res.locals.error = req.flash("error");
   res.locals.currUser = req.user;
+  res.locals.search = req.query.search || "";
   next();
 });
 

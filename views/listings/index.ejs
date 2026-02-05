@@ -1,5 +1,6 @@
 <% layout("/layouts/boilerplate.ejs") %>
 <style>
+
   #filters {
     display: flex;
     align-items: center;
@@ -34,14 +35,14 @@
     width: 90px;
     padding: 0.75rem 0.5rem;
     border-radius: 1rem;
-    color: #555;
+    color:#E5E7EB;
     transition: all 0.25s ease;
     cursor: pointer;
   }
 
   .filter:hover {
     background-color: #f7f7f7;
-    color: #000;
+    color: #020617;
     transform: translateY(-2px);
   }
 
@@ -54,18 +55,23 @@
     font-size: 0.75rem;
     margin: 0;
     font-weight: 500;
+    color:#E5E7EB;
+  }
+
+  .filter p:hover{
+    color: #020617;
   }
 
   .tax-switch {
     margin: 0.8rem 0 0.8rem auto;
     height: 4rem !important;
     padding: 0.75rem 1.2rem;
-    border: 1px solid #ddd;
+    border: 1px solid #E5E7EB;
     border-radius: 999px;
     flex-shrink: 0; /* ❗ prevent shrinking */
     display: flex;
     align-items: center;
-    background: #fff;
+    background: #E5E7EB;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
   }
 
@@ -131,6 +137,13 @@
 </style>
 
 <body>
+  <% if(errorMsg){ %>
+  <div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
+    <%= errorMsg %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+  <% } %>
+
   <div id="filters">
     <div class="filters-list">
       <div class="filter">

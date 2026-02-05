@@ -15,7 +15,7 @@ module.exports.signup = async (req, res, next) => {
       if (err) {
         next(err);
       }
-      req.flash("success", `Welcome to Wanderlust!`);
+      req.flash("success", `Welcome to Dwellio!`);
       return res.redirect("/listings");
     });
   } catch (e) {
@@ -29,7 +29,7 @@ module.exports.renderLoginForm = (req, res) => {
 };
 
 module.exports.login = async (req, res) => {
-  req.flash("success", `Welcome back to Wanderlust!`);
+  req.flash("success", `Welcome back to Dwellio!`);
   const redirectUrl = res.locals.redirectUrl || "/listings";
   res.redirect(redirectUrl);
 };

@@ -3,7 +3,7 @@
   <h1><%= listing.title %></h1>
 
   <div class="show-container">
-    <div class="listing-details">
+    <div class="card listing-details">
       <img
         src="<%= listing.image.url %>"
         class="card-img-top show-img"
@@ -109,7 +109,7 @@
 
         <div class="mb-3 mt-3">
           <label for="cleanliness" class="form-label">Cleanliness</label>
-          <input type="range" min="1" max="5" name="review[cleanliness]" />
+          <input type="range" min="1" max="5" name="review[cleanliness]"/>
         </div>
 
         <div class="mb-3 mt-3">
@@ -138,8 +138,8 @@
       </form>
       <hr />
       <% } %> <% if(listing.reviews.length > 0){ %>
+      <h4>All Reviews</h4>
       <div class="review-cards">
-        <h4>All Reviews</h4>
         <% for(review of listing.reviews){ %>
         <div class="review-card">
           <div class="review-card-body">
@@ -178,7 +178,7 @@
     </div>
 
     <div id="map">
-      <h3>Where you'll be</h3>
+      <h4>Where you'll be</h4>
       <iframe
         width="1100"
         height="300"

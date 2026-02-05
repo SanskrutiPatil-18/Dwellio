@@ -1,8 +1,42 @@
 const Listing = require("../models/listing.js"); // listing model
 
 module.exports.index = async (req, res) => {
-  const allListings = await Listing.find({});
-  res.render("listings/index.ejs", { allListings });
+  const location = req.query.search?.trim();
+  let allListings,
+    errorMsg = null;
+
+  if (location) {
+    allListings = await Listing.find({
+      location: { $regex: location, $options: "i" },
+    });
+
+    if (allListings.length === 0) {
+      errorMsg = "No listings found for this location";
+      allListings = await Listing.find({});
+    }
+  } else {
+    allListings = await Listing.find({});
+  }
+  res.render("listings/index.ejs", { allListings, errorMsg });
+};
+
+module.exports.search = async (req, res) => {
+  const location = req.query.search?.trim();
+  let listings;
+
+  if (location) {
+    listings = await Listing.find({
+      location: { $regex: location, $options: "i" },
+    });
+
+    if (listings.length === 0) {
+      req.flash("error", "No listings found for this location");
+    }
+  } else {
+    listings = await Listing.find({});
+  }
+
+  res.render("listings/index.ejs", { listings });
 };
 
 module.exports.renderNewForm = (req, res) => {
@@ -51,7 +85,7 @@ module.exports.renderEditForm = async (req, res) => {
   }
   let ogImageUrl = listing.image.url;
   ogImageUrl = ogImageUrl.replace("/upload", "/upload/w_250");
-  res.render("listings/edit.ejs", { listing , ogImageUrl});
+  res.render("listings/edit.ejs", { listing, ogImageUrl });
 };
 
 module.exports.updateListing = async (req, res) => {
@@ -60,7 +94,7 @@ module.exports.updateListing = async (req, res) => {
   const listing = await Listing.findByIdAndUpdate(
     id,
     { ...req.body.listing },
-    { new: true }
+    { new: true },
   );
 
   //Only update image IF a new one is uploaded
