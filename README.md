@@ -6,6 +6,7 @@
 
 The project is built using the **MERN backend stack (MongoDB, Express, Node.js)** with **EJS for server-side rendering**, following **RESTful API architecture** and **MVC design pattern**.
 
+
 ---
 
 ## 🚀 Features
@@ -173,6 +174,7 @@ or
 ```bash
 nodemon app.js
 ```
+
 ---
 
 ## 📈 Future Improvements
@@ -189,7 +191,9 @@ nodemon app.js
 
 ## 👩‍💻 Author
 
+
 **Sanskruti Patil**
+
 Computer Engineering Undergraduate | MERN & AI Enthusiast
 
 ---
